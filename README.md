@@ -31,6 +31,9 @@ The 5 cm and 15 cm thresholds suit the bin used in the project. For a bin of a d
 | `firmware/tests/led_test/led_test.ino` | Blinks the three LEDs in turn |
 | `firmware/tests/servo_test/servo_test.ino` | Sweeps the servo from 0° to 180° and back |
 | `docs/figures/` | Block diagram and schematic |
+| `analysis/smart_waste_bin_analysis.ipynb` | Notebook that turns the IFTTT notification log into a table and plots it |
+| `analysis/smart waste bin data.txt` | IFTTT notifications the bin sent on 6 August 2023 |
+| `analysis/waste_bin_data1.csv` | The same notifications as a CSV file, written by the notebook |
 
 ## Hardware
 
@@ -112,6 +115,20 @@ Not every ESP8266 board has a pin labelled D9. On a NodeMCU, move TRIG to a free
 6. **Check it works.** Wave a hand in front of the IR sensor to open the lid, then fill the bin and watch the LEDs, the Blynk dashboard and the IFTTT notifications.
 
 Never commit your real Blynk token, IFTTT key or WiFi password to a public repository.
+
+## Usage data analysis
+
+The IFTTT notifications the bin sent on 6 August 2023 were saved to `analysis/smart waste bin data.txt`. The log holds 52 notifications recorded between midnight and 4:39 am: 24 for "Bin 50% full." and 28 for "Waste Bin is full.", each with the number of people who had used the bin at that point.
+
+The notebook `analysis/smart_waste_bin_analysis.ipynb` reads this log, pulls out the event, time, message and people count from each line with a regular expression, and saves them as `waste_bin_data1.csv`. It then maps the two messages to a bin status (0 for half full, 1 for full) and draws a count plot of how many people had approached the bin for each status.
+
+To run it:
+
+1. Install Python 3 with Jupyter, pandas, matplotlib and seaborn (for example `pip install notebook pandas matplotlib seaborn`).
+2. Open a terminal in the `analysis` folder and start Jupyter with `jupyter notebook`.
+3. Open `smart_waste_bin_analysis.ipynb` and run all cells. The log file must stay in the same folder as the notebook.
+
+To analyse your own bin, save the IFTTT notifications in the same format, one per line, and replace the text file.
 
 ## License
 
